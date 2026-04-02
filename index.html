@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard de Productivité</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <header class="dashboard__header">
+      <h1>Dashboard de Productivité</h1>
+    </header>
+
+    <section class="widget stats-widget">
+      <div class="stats-top">
+        <div>
+          <p class="widget__subtitle">Suivi</p>
+          <h3 id="current-date">Aujourd'hui</h3>
+        </div>
+        <button id="clear-completed" type="button">Effacer complétés</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>Total</span>
+          <strong id="total-count">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Terminées</span>
+          <strong id="done-count">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>En retard</span>
+          <strong id="overdue-count">0</strong>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <section class="widget clock-widget">
+      <h2>Horloge Digitale</h2>
+      <div class="clock" id="clock">00:00:00</div>
+    </section>
+
+    <section class="widget todo-widget">
+      <h2>To-Do List Néon</h2>
+      <div class="todo-card">
+        <form id="todo-form">
+          <input type="text" id="todo-input" placeholder="Ajouter une tâche..." autocomplete="off">
+          <div class="date-field">
+            <label class="date-label" for="todo-due">Échéance</label>
+            <input type="date" id="todo-due" aria-label="Date d'échéance">
+          </div>
+          <button type="submit">Ajouter</button>
+        </form>
+        <div class="todo-actions">
+          <div class="todo-filters">
+            <button class="filter-button active" type="button" data-filter="all">Tous</button>
+            <button class="filter-button" type="button" data-filter="active">Actifs</button>
+            <button class="filter-button" type="button" data-filter="completed">Terminés</button>
+          </div>
+        </div>
+        <ul id="todo-list"></ul>
+      </div>
+    </section>
+
+    <section class="widget wallpaper-widget">
+      <h2>Sélecteur de fond</h2>
+      <div class="wallpaper-controls">
+        <button type="button" data-bg="default">Par défaut</button>
+        <button type="button" data-bg="soft">Douce</button>
+        <button type="button" data-bg="dark">Sombre</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
